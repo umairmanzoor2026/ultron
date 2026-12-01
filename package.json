@@ -1,0 +1,20 @@
+{
+  "name": "ultron",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ULTRON — personal voice AI assistant (Next.js frontend + FastAPI backend)",
+  "scripts": {
+    "setup": "npm install && npm --prefix frontend install && cd backend && uv sync --extra dev",
+    "dev": "concurrently -k -n web,api -c red,cyan \"npm --prefix frontend run dev\" \"npm run dev:api\"",
+    "dev:web": "npm --prefix frontend run dev",
+    "dev:api": "cd backend && uv run --extra dev uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "typecheck": "cd frontend && npx tsc --noEmit",
+    "test": "cd backend && uv run --extra dev pytest -q",
+    "desktop": "python3 desktop/ultron_desktop.py"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

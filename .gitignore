@@ -1,0 +1,31 @@
+# ---- secrets: NEVER commit -------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+
+# ---- local data (your memories, meetings) ---------------------------------
+.data/
+
+# ---- node / next.js --------------------------------------------------------
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ---- python ----------------------------------------------------------------
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ---- misc ------------------------------------------------------------------
+.vercel
+.DS_Store
+coverage/

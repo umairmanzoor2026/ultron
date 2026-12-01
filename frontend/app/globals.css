@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000000;
+  --panel: rgba(255, 255, 255, 0.028);
+  --panel-strong: rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #e8ecf1;
+  --muted: #8b95a4;
+  --faint: #566070;
+  --red: #ff3046;
+  --red-soft: rgba(255, 48, 70, 0.14);
+  --red-glow: rgba(255, 48, 70, 0.55);
+  --cyan: #2ee6ff;
+  --cyan-soft: rgba(46, 230, 255, 0.12);
+  --cyan-glow: rgba(46, 230, 255, 0.45);
+  --ok: #3ef0a0;
+  --warn: #ffb547;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+  --color-cyan: var(--cyan);
+  --color-cyan-soft: var(--cyan-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-chakra), var(--font-geist-sans), sans-serif;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* HUD backdrop: faint grid, red bloom, vignette and scanlines */
+.hud-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 50% 22%, rgba(255, 48, 70, 0.13), transparent 70%),
+    radial-gradient(40% 30% at 85% 90%, rgba(46, 230, 255, 0.06), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--bg);
+  mask-image: radial-gradient(120% 90% at 50% 30%, #000 45%, transparent 100%);
+}
+.hud-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+
+.hud-label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.glow-text {
+  text-shadow:
+    0 0 12px var(--red-glow),
+    0 0 28px rgba(255, 48, 70, 0.35);
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.panel-edge {
+  position: relative;
+}
+.panel-edge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 48, 70, 0.55), transparent 35%, transparent 65%, rgba(46, 230, 255, 0.45));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.mic-ring {
+  box-shadow:
+    0 0 0 1px rgba(255, 48, 70, 0.6),
+    0 0 24px rgba(255, 48, 70, 0.45),
+    inset 0 0 22px rgba(255, 48, 70, 0.35);
+}
+.mic-ring[data-live="true"] {
+  animation: mic-pulse 1.2s ease-in-out infinite;
+}
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255, 48, 70, 0.8), 0 0 26px rgba(255, 48, 70, 0.55), 0 0 0 0 rgba(255, 48, 70, 0.45), inset 0 0 22px rgba(255, 48, 70, 0.4); }
+  50% { box-shadow: 0 0 0 1px rgba(255, 48, 70, 1), 0 0 40px rgba(255, 48, 70, 0.75), 0 0 0 14px rgba(255, 48, 70, 0), inset 0 0 30px rgba(255, 48, 70, 0.55); }
+}
+
+.cyan-ring {
+  box-shadow: 0 0 0 1px rgba(46, 230, 255, 0.55), 0 0 18px rgba(46, 230, 255, 0.35);
+}
+
+.dot-pulse::after {
+  content: "";
+  animation: dots 1.2s steps(4, end) infinite;
+}
+@keyframes dots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75% { content: "..."; }
+}
+
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: var(--red);
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+.fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+input,
+textarea,
+select {
+  font-size: 16px; /* prevents iOS zoom on focus */
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
