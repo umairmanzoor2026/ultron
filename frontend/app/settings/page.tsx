@@ -4,6 +4,7 @@ import { Check, Cpu, Download, KeyRound, LogIn, LogOut, Mic, ShieldCheck, Smartp
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { DesktopSettings } from "@/components/DesktopSettings";
 import { FaithSettings } from "@/components/FaithSettings";
+import { LegalLinks } from "@/components/LegalPage";
 import { Badge, Button, PageHeader, Panel, SectionTitle, Toggle, cx } from "@/components/ui";
 import { googleAuthUrl } from "@/lib/api";
 import { clearChat, engine, updatePrefs } from "@/lib/assistant";
@@ -241,6 +242,8 @@ export default function SettingsPage() {
           Clear chat history
         </Button>
       </Panel>
+
+      <LegalLinks />
     </div>
   );
 }
