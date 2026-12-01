@@ -7,10 +7,12 @@ import { useEffect, type ReactNode } from "react";
 import { googleAuthUrl } from "@/lib/api";
 import { engine, hydrate, resumePending, setNavigator } from "@/lib/assistant";
 import { startReminders } from "@/lib/reminders";
+import { LEGAL_PATHS } from "@/lib/legal";
 import { refreshSession, session, signOut } from "@/lib/session";
 import { useStore } from "@/lib/store";
 import { toast, toasts } from "@/lib/toast";
 import type { Phase } from "@/lib/types";
+import { LegalLinks } from "./LegalPage";
 import { Button, cx } from "./ui";
 
 const NAV = [
@@ -114,6 +116,7 @@ function Gate({ children }: { children: ReactNode }) {
         <p className="flex items-center gap-1.5 text-xs text-faint">
           <ShieldCheck className="size-3.5" /> Read-only access first. Nothing is posted without your approval.
         </p>
+        <LegalLinks />
       </div>
     );
   }
@@ -168,6 +171,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     }
     return () => window.removeEventListener("ultron:auth-changed", onAuth);
   }, []);
+
+  // Legal pages are public documents: no sign-in gate, header or navigation.
+  if (LEGAL_PATHS.includes(pathname)) return <>{children}</>;
 
   return (
     <>
